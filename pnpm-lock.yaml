@@ -175,6 +175,9 @@ importers:
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@26.6.11)(yaml@2.9.1)
+      cuelume:
+        specifier: ^0.2.10
+        version: 0.2.10
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -1076,6 +1079,9 @@ packages:
   csso@5.0.5:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
+
+  cuelume@0.2.10:
+    resolution: {integrity: sha512-wl/sDgUXAz/1r2JBt1TzU3HofPvtcwsh7rOy+Q2C5niWFBq/dBrEeBt9PYziot/NtuHSEd1XVHPIWDracdx5WQ==}
 
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
@@ -2786,6 +2792,8 @@ snapshots:
   csso@5.0.5:
     dependencies:
       css-tree: 2.2.1
+
+  cuelume@0.2.10: {}
 
   defu@6.1.7: {}
 

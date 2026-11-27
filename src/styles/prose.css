@@ -68,7 +68,7 @@
   padding: 0.1em 0.25em;
   border: 1px solid var(--rule);
   border-radius: 3px;
-  background: #111;
+  background: var(--surface);
   font-size: 0.9em;
 }
 
@@ -79,6 +79,8 @@
   border: 1px solid var(--rule);
   font-size: 13px;
   line-height: 1.6;
+  /* Shiki writes its theme's near-black background inline; the page's surface colour fits better. */
+  background-color: var(--surface) !important;
 }
 
 .prose table {

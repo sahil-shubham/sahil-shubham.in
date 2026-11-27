@@ -26,7 +26,7 @@ const ogImage = new URL("/og.png", Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#111a31" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
@@ -37,10 +37,17 @@ const ogImage = new URL("/og.png", Astro.site);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add("js");</script>
-    <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
   </head>
   <body>
     <slot />
+    <script>
+      import { bind, setEnabled } from "cuelume";
+      import { soundOn } from "../lib/sound";
+
+      // cuelume's default material (glass, wood, air), the one it recommends for everyday use.
+      setEnabled(soundOn());
+      bind();
+    </script>
   </body>
 </html>

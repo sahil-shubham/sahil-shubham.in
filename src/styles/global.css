@@ -1,10 +1,14 @@
 :root {
   color-scheme: dark;
-  --bg: #000;
-  --fg: rgb(255 255 255 / 0.95);
-  --text: rgb(255 255 255 / 0.86);
-  --muted: rgb(255 255 255 / 0.5);
-  --rule: #242424;
+  /* Ink blue. */
+  --bg: #111a31;
+  /* A deeper blue for things that sit on the page: code, the preview card. */
+  --surface: #0b1226;
+  --fg: rgb(236 241 252 / 0.96);
+  --text: rgb(236 241 252 / 0.84);
+  --muted: rgb(236 241 252 / 0.54);
+  --rule: #243152;
+  --grid: rgb(236 241 252 / 0.05);
   --pad: clamp(20px, 4vw, 48px);
 }
 
@@ -33,11 +37,7 @@ body {
 }
 
 em {
-  font-family: var(--font-serif);
   font-style: italic;
-  letter-spacing: 0;
-  /* The body's ss03 is an Inter feature; Besley's ss03 is something else. */
-  font-feature-settings: normal;
 }
 
 ::selection {

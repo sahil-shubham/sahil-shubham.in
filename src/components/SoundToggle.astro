@@ -1,0 +1,44 @@
+---
+/** A switch for the interaction sounds. Only with JS: without it there are no sounds to switch. */
+---
+
+<button type="button" class="sound" data-sound-toggle data-cuelume-toggle aria-pressed="true">Sound on</button>
+
+<script>
+  import { setSound, soundOn } from "../lib/sound";
+
+  const button = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
+  if (button) {
+    const show = (on: boolean) => {
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = on ? "Sound on" : "Sound off";
+    };
+    show(soundOn());
+    button.addEventListener("click", async () => show(await setSound(button.getAttribute("aria-pressed") !== "true")));
+  }
+</script>
+
+<style>
+  .sound {
+    all: unset;
+    cursor: pointer;
+    color: var(--muted);
+    text-decoration: underline 1px;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .sound:hover {
+    color: var(--fg);
+    text-decoration-color: currentColor;
+  }
+
+  .sound:focus-visible {
+    outline: 1px dashed var(--fg);
+    outline-offset: 3px;
+  }
+
+  :global(html:not(.js)) .sound {
+    display: none;
+  }
+</style>

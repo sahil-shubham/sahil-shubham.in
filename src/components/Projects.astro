@@ -17,18 +17,21 @@ const items = await Promise.all(
 
 <ul class="projects">
   {
-    items.map(({ name, tagline, href, logo: Logo, image, height }) => (
+    items.map(({ name, description, href, logo: Logo, image, height }) => (
       <li>
-        <a class="project" href={href}>
+        <a class="project" href={href} data-cuelume-tap>
           <Logo class="logo" width={16} height={16} aria-hidden="true" />
-          <span class="name">
-            {name}
+          <span class="title">
+            <span class="name">{name}</span>
+            <span class="arrow" aria-hidden="true">
+              ↗
+            </span>
             <span class="preview" aria-hidden="true" style={`--h: ${height}px`}>
-              {/* No src until a mouse reaches the list (see below): phones never download these. */}
+              {/* No src until a mouse reaches a list (see below): phones never download these. */}
               <img data-src={image.src} data-srcset={image.srcSet.attribute} sizes={`${PREVIEW_W}px`} width={PREVIEW_W} height={height} alt="" decoding="async" />
             </span>
           </span>
-          <span class="tagline">{tagline}</span>
+          <span class="description">{description}</span>
         </a>
       </li>
     ))
@@ -36,65 +39,88 @@ const items = await Promise.all(
 </ul>
 
 <script>
-  // The first time a mouse reaches the list, fetch and decode every preview, so by the time it
-  // settles on a row its screenshot is ready rather than opening blank.
-  const list = document.querySelector<HTMLElement>(".projects");
+  // The first time a mouse reaches any project list, fetch and decode every preview, so by the
+  // time it settles on a row its screenshot is ready rather than opening blank.
+  const lists = [...document.querySelectorAll<HTMLElement>(".projects")];
   const warm = () => {
-    for (const img of list?.querySelectorAll<HTMLImageElement>(".preview img") ?? []) {
+    for (const img of document.querySelectorAll<HTMLImageElement>(".projects .preview img")) {
+      if (img.src) continue;
       img.srcset = img.dataset.srcset ?? "";
       img.src = img.dataset.src ?? "";
       img.decode().catch(() => {});
     }
   };
-  if (list && matchMedia("(hover: hover)").matches) {
-    list.addEventListener("pointerenter", warm, { once: true });
-    list.addEventListener("focusin", warm, { once: true });
+  if (matchMedia("(hover: hover)").matches) {
+    for (const list of lists) {
+      list.addEventListener("pointerenter", warm, { once: true });
+      list.addEventListener("focusin", warm, { once: true });
+    }
   }
 </script>
 
 <style>
+  /* One grid: three across on desktop, two on phones, every item on the same left edges. */
   .projects {
     display: grid;
-    /* minmax(0, …) lets a long tagline truncate instead of widening the page. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    line-height: 1.6;
   }
 
+  @media (max-width: 640px) {
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  }
+
+  /* Logo beside the name; the description runs the column's full width, on the logo's left edge. */
   .project {
-    display: flex;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 0.625rem;
     align-items: center;
-    gap: 0.75rem;
-    min-width: 0;
-    padding: 0.2rem 0;
     color: var(--fg);
     text-decoration: none;
   }
 
   :global(.logo) {
-    flex: none;
     width: 16px;
     height: 16px;
     border-radius: 3px;
   }
 
-  .name {
+  .title {
     position: relative;
-    flex: none;
     font-weight: 500;
-    /* The underline draws in from the left on hover, as the preview rises. */
-    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
-    transition: background-size 300ms cubic-bezier(0.2, 0.7, 0.1, 1);
   }
 
-  .tagline {
-    min-width: 0;
-    overflow: hidden;
+  .name {
+    text-decoration: underline 1px;
+    text-decoration-color: rgb(255 255 255 / 0.3);
+    text-underline-offset: 3px;
+  }
+
+  .arrow {
+    margin-left: 0.25em;
     color: var(--muted);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    font-size: 0.85em;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+    margin-top: 0.125rem;
+    color: var(--muted);
+  }
+
+  .project:hover .name,
+  .project:focus-visible .name {
+    text-decoration-color: currentColor;
   }
 
   /*
@@ -110,7 +136,7 @@ const items = await Promise.all(
     height: 0;
     overflow: hidden;
     border-radius: 10px;
-    background: #111;
+    background: var(--surface);
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.1),
       0 18px 40px rgb(0 0 0 / 0.6);
@@ -122,15 +148,10 @@ const items = await Promise.all(
       opacity 200ms ease;
   }
 
-  .preview :global(img) {
+  .preview img {
     display: block;
     width: 360px;
     height: var(--h);
-  }
-
-  .project:hover .name,
-  .project:focus-visible .name {
-    background-size: 100% 1px;
   }
 
   .project:hover .preview,

@@ -16,7 +16,8 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "cuelume": "^0.2.10"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

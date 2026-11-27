@@ -19,7 +19,7 @@ import { brotliCompressSync } from "node:zlib";
 import { chromium, type Browser } from "playwright-core";
 
 const DIST = join(import.meta.dirname, "..", "dist");
-/** The flower opens over the first ~4.2s; everything after that is the idle loop. */
+/** The first seconds after load, where most of the work happens; everything after that is the page at rest. */
 const INTRO_MS = 4500;
 const IDLE_MS = 6000;
 /** Then the tab goes to the background (hidden and frozen, as browsers do) and comes back. */
@@ -251,7 +251,7 @@ try {
   server.close();
 }
 
-console.log(`\nIntro: first ${INTRO_MS / 1000}s (flower opening). Idle: the ${IDLE_MS / 1000}s after.`);
+console.log(`\nIntro: the first ${INTRO_MS / 1000}s after load. Idle: the ${IDLE_MS / 1000}s after.`);
 console.log(`Back: the ${BACK_MS / 1000}s after the tab returns from ${AWAY_MS / 1000}s hidden and frozen.\n`);
 console.log("| scenario | FCP ms | LCP ms | CLS | TBT ms | intro fps / p95 ms | idle fps / p95 ms | idle main thread | idle JS ms/s |");
 console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");

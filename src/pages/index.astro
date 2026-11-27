@@ -1,292 +1,116 @@
 ---
 import Base from "../layouts/Base.astro";
-import Bloom from "../components/Bloom.astro";
 import Projects from "../components/Projects.astro";
+import SoundToggle from "../components/SoundToggle.astro";
 import { Content as About } from "../content/about.md";
 import { site } from "../data/site";
-
-// The name, split into letters for the opening; each letter knows its place in the sequence.
-let letter = 0;
-const words = site.name.split(" ").map((word) => [...word].map((ch) => ({ ch, i: letter++ })));
 ---
 
 <Base>
-  <Bloom />
-  <header class="masthead">
-    <h1 class="name" aria-label={site.name}>
-      <span class="name-text">
+  <main class="page">
+    <h1 class="name">{site.name}</h1>
+
+    <section class="about" aria-label="About">
+      <About />
+    </section>
+
+    <section aria-labelledby="work-title">
+      <h2 id="work-title" class="heading">A few things I'm building</h2>
+      <Projects />
+    </section>
+
+    <footer class="footer" data-cuelume-emphasis="subtle">
+      <ul class="links">
         {
-          words.map((word, w) => (
-            <Fragment>
-              {w > 0 && " "}
-              <span class="word" aria-hidden="true">
-                {word.map(({ ch, i }) => (
-                  <span class="ch" style={`--i: ${i}`}>
-                    {ch}
-                  </span>
-                ))}
-              </span>
-            </Fragment>
+          site.links.map((link) => (
+            <li>
+              <a href={link.href} data-cuelume-tap>
+                {link.label}
+              </a>
+            </li>
           ))
         }
-      </span>
-    </h1>
-  </header>
-
-  <div class="page">
-    <div class="panel" data-grid-column>
-      <main>
-        <section class="about rise" aria-labelledby="about-title">
-          <h2 id="about-title" class="sr-only">About</h2>
-          <About />
-        </section>
-
-        <section class="rise" aria-labelledby="projects-title">
-          <h2 id="projects-title" class="lead">A few things I'm building:</h2>
-          <Projects />
-        </section>
-
-        <footer class="footer rise label">
-          <ul class="elsewhere">
-            {
-              site.links.map((link) => (
-                <li>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))
-            }
-          </ul>
-        </footer>
-      </main>
-    </div>
-  </div>
+        <li><SoundToggle /></li>
+      </ul>
+    </footer>
+  </main>
 </Base>
 
 <style>
-  /* The name lives in the top-left corner, out of the content's way, so the panel fits the first screen. */
-  .masthead {
-    --pad: 1.5rem;
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 2;
-    padding: var(--pad);
-  }
-
-  /*
-   * Besley italic, the face of the italics in the about. The h1 is half the masthead's width, with
-   * its text at the left: the opening needs both widths, and at half width the h1 never leaves the
-   * screen while it moves (a box pushed past the edge makes phones zoom the page out).
-   */
-  .name {
-    width: 50%;
-    margin: 0;
-    font: italic 400 1.375rem/1.2 var(--font-serif);
-    letter-spacing: 0;
-    font-feature-settings: normal;
-    color: var(--fg);
-  }
-
-  .name-text {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .word {
-    white-space: nowrap;
-  }
-
-  .ch {
-    display: inline-block;
+  /* The faint grid behind the home page, anchored to the top-left of the document. */
+  :global(html) {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 12px 12px;
   }
 
   .page {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-    /* Room at the top for the name on screens where it would otherwise sit over the panel. */
-    padding: 4.5rem 1.5rem 2rem;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 14vh, 8rem) 1.5rem 3rem;
   }
 
-  .panel {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    max-width: 34.5rem;
-    /* Centred in the first screen, both ways; when it's taller than the screen, it just starts at the top. */
-    margin: auto;
-    padding: 1.25rem 1.5rem 1.125rem;
-  }
-
-  /* After haj.trading: a dark pane the flower stays faintly visible through. Its own layer, so it can arrive on its own. */
-  .panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 1px solid rgb(255 255 255 / 0.12);
-    background: rgb(0 0 0 / 0.78);
-  }
-
-  /*
-   * The blur is for mouse-driven screens only: over a canvas that redraws every frame, phones
-   * would have to re-blur most of the screen on every frame.
-   */
-  @media (hover: hover) and (pointer: fine) {
-    .panel::before {
-      background: rgb(0 0 0 / 0.7);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
+  /* The name in the text face, larger and heavier than the text so it reads as the page's title. */
+  .name {
+    margin: 0 0 1.25rem;
+    font: 600 1.25rem/1.4 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--fg);
   }
 
   .about :global(p) {
     margin: 0 0 1em;
   }
 
-  .lead {
-    margin: 1.5rem 0 0.5rem;
+  .heading {
+    margin: 2.25rem 0 1rem;
     font: inherit;
-    color: var(--text);
+    color: var(--muted);
   }
 
+  /* One line of links, centred under everything. */
   .footer {
-    margin-top: 1.5rem;
+    margin-top: 2.75rem;
   }
 
-  .elsewhere {
+  .links {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 1.25rem;
+    gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .elsewhere a {
+  .links a {
     color: var(--muted);
   }
 
-  .elsewhere a:hover {
+  .links a:hover {
     color: var(--fg);
   }
 
   @media (max-width: 640px) {
-    .masthead {
-      --pad: 1.25rem;
-      /* In line with the panel's text: the page's 0.75rem gutter plus the panel's 1rem padding. */
-      padding-inline: 1.75rem;
-    }
-
     .page {
-      padding: 3.5rem 0.75rem 1rem;
+      padding: 1.5rem 1.25rem 1.25rem;
     }
 
-    .panel {
-      padding: 1.125rem 1rem 1rem;
-    }
-  }
-
-  /*
-   * The opening. The name develops letter by letter, large, at the centre of the screen while the
-   * flower opens behind it. When the flower is open it sets data-flower="open" on <html> (see Bloom):
-   * the name glides up into its corner, and the panel and content arrive after it.
-   *
-   * Every animated element has its one animation from the first frame, held paused (showing its
-   * first keyframe) until the flower opens. Swapping a static transform for an animation instead
-   * left stale paint behind in WebKit.
-   *
-   * Only with JS (the flower is JS) and motion; otherwise everything is simply in place.
-   */
-  @media (prefers-reduced-motion: no-preference) {
-    .name-text {
-      --scale: 2.6;
+    .heading {
+      margin-top: 1.75rem;
     }
 
-    :global(html.js) .name {
-      animation: name-shift 1s cubic-bezier(0.65, 0, 0.25, 1) both paused;
+    .footer {
+      margin-top: 1.75rem;
     }
 
-    :global(html.js) .name-text {
-      animation: name-settle 1s cubic-bezier(0.65, 0, 0.25, 1) both paused;
-    }
-
-    /* Starts faint, never invisible: the name is the page's first and largest paint. */
-    :global(html.js) .ch {
-      animation: develop 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.15s + var(--i) * 0.05s) both;
-    }
-
-    :global(html.js) .panel::before {
-      animation: fade-in 0.6s ease-out 0.5s both paused;
-    }
-
-    :global(html.js) .rise {
-      animation: rise 0.6s ease-out both paused;
-    }
-
-    :global(html.js) .rise:nth-child(1) {
-      animation-delay: 0.6s;
-    }
-
-    :global(html.js) .rise:nth-child(2) {
-      animation-delay: 0.75s;
-    }
-
-    :global(html.js) .rise:nth-child(3) {
-      animation-delay: 0.9s;
-    }
-
-    :global(html[data-flower="open"]) .name,
-    :global(html[data-flower="open"]) .name-text,
-    :global(html[data-flower="open"]) .panel::before,
-    :global(html[data-flower="open"]) .rise {
-      animation-play-state: running;
-    }
-
-    @media (max-width: 640px) {
-      .name-text {
-        --scale: 1.9;
-      }
-    }
-  }
-
-  /*
-   * From the corner to the centre of the first screen, with no measuring: the h1 is half the
-   * masthead's width, so moving it right by its own width and the text back left by half of its own
-   * puts the text's centre on the page's centre line. Vertically, the h1 is one line tall.
-   */
-  @keyframes name-shift {
-    from {
-      translate: 100% calc(50svh - var(--pad) - 50%);
-    }
-  }
-
-  @keyframes name-settle {
-    from {
-      translate: -50% 0;
-      scale: var(--scale);
-    }
-  }
-
-  @keyframes develop {
-    from {
-      opacity: 0.15;
-      translate: 0 0.3em;
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 12px;
+    /* Six short items on one line, even on a narrow phone. */
+    .links {
+      gap: 0.25rem 0.8rem;
+      font-size: 0.875rem;
     }
   }
 </style>

@@ -12,8 +12,8 @@ import unrotPreview from "../assets/previews/unrot.webp";
 
 export interface Project {
   name: string;
-  /** One short line, shown after the name. */
-  tagline: string;
+  /** One sentence, shown under the name. */
+  description: string;
   href: string;
   logo: typeof bhattiLogo;
   /** Screenshot of `href`, shown on hover. Re-capture when the site changes. */
@@ -24,35 +24,35 @@ export const projects: Project[] = [
   {
     // Spelled exactly as the trade name: Meta's display-name review matches it against this page.
     name: "Right Hand Crew",
-    tagline: "back-office operations for transport businesses",
+    description: "Back-office operations for transport businesses.",
     href: "https://righthandcrew.ai",
     logo: rightHandCrewLogo,
     preview: rightHandCrewPreview,
   },
   {
     name: "bhatti",
-    tagline: "self-hostable microVMs for your agents",
+    description: "Self-hostable microVMs for your agents.",
     href: "https://bhatti.sh",
     logo: bhattiLogo,
     preview: bhattiPreview,
   },
   {
     name: "pile",
-    tagline: "a place to write, with an agent beside you",
+    description: "A place to write, with an agent beside you.",
     href: "https://pile.quest",
     logo: pileLogo,
     preview: pilePreview,
   },
   {
     name: "spoiler",
-    tagline: "read session replays instead of watching them",
+    description: "Read session replays instead of watching them.",
     href: "https://spoiler.sh",
     logo: spoilerLogo,
     preview: spoilerPreview,
   },
   {
     name: "unrot",
-    tagline: "do something with the reels you saved",
+    description: "Do something with the reels you saved.",
     href: "https://github.com/sahil-shubham/unrot",
     logo: githubLogo,
     preview: unrotPreview,

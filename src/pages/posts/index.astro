@@ -8,7 +8,7 @@ posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 <Base title="Writing">
   <main class="writing">
-    <a href="/" class="label">← sahil shubham</a>
+    <a href="/" class="label" data-cuelume-navigate>← sahil shubham</a>
     <h1 class="sr-only">Writing</h1>
     <p>Old notes from 2021. New writing soon.</p>
     <ol role="list">
@@ -16,7 +16,7 @@ posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
         const day = data.date.toISOString().slice(0, 10);
         return (
           <li>
-            <a href={`/posts/${id}/`}>
+            <a href={`/posts/${id}/`} data-cuelume-navigate>
               <span>{data.title}</span>
               <span class="leader" aria-hidden="true"></span>
               <time class="label" datetime={day}>{day.replaceAll("-", ".")}</time>
