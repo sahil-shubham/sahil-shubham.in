@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: rgb(255 255 255 / 0.95);
+  --text: rgb(255 255 255 / 0.86);
+  --muted: rgb(255 255 255 / 0.5);
+  --rule: #242424;
+  --pad: clamp(20px, 4vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  interpolate-size: allow-keywords;
+}
+
+/* Type after astro-chiri: Inter with ss03, slightly tight, generous leading. */
+body {
+  margin: 0;
+  font: 400 15px/1.75 var(--font-sans);
+  letter-spacing: -0.02em;
+  font-feature-settings: "ss03" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: 0;
+  /* The body's ss03 is an Inter feature; Besley's ss03 is something else. */
+  font-feature-settings: normal;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+a {
+  color: var(--fg);
+  text-decoration: underline 1px;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 1px dashed var(--fg);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Dates, numbers and small print: light and tabular, like chiri's dates. */
+.label {
+  font-size: 13px;
+  font-weight: 350;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

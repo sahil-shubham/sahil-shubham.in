@@ -1,0 +1,148 @@
+---
+import { getImage } from "astro:assets";
+import { projects } from "../data/projects";
+
+/** Width of the hover preview card in CSS px. */
+const PREVIEW_W = 360;
+
+const items = await Promise.all(
+  projects.map(async (project) => ({
+    ...project,
+    image: await getImage({ src: project.preview, width: PREVIEW_W, widths: [PREVIEW_W, PREVIEW_W * 2, PREVIEW_W * 3], quality: 90 }),
+    // The card takes the screenshot's own aspect ratio, so nothing is cropped.
+    height: Math.round((PREVIEW_W * project.preview.height) / project.preview.width),
+  })),
+);
+---
+
+<ul class="projects">
+  {
+    items.map(({ name, tagline, href, logo: Logo, image, height }) => (
+      <li>
+        <a class="project" href={href}>
+          <Logo class="logo" width={16} height={16} aria-hidden="true" />
+          <span class="name">
+            {name}
+            <span class="preview" aria-hidden="true" style={`--h: ${height}px`}>
+              {/* No src until a mouse reaches the list (see below): phones never download these. */}
+              <img data-src={image.src} data-srcset={image.srcSet.attribute} sizes={`${PREVIEW_W}px`} width={PREVIEW_W} height={height} alt="" decoding="async" />
+            </span>
+          </span>
+          <span class="tagline">{tagline}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  // The first time a mouse reaches the list, fetch and decode every preview, so by the time it
+  // settles on a row its screenshot is ready rather than opening blank.
+  const list = document.querySelector<HTMLElement>(".projects");
+  const warm = () => {
+    for (const img of list?.querySelectorAll<HTMLImageElement>(".preview img") ?? []) {
+      img.srcset = img.dataset.srcset ?? "";
+      img.src = img.dataset.src ?? "";
+      img.decode().catch(() => {});
+    }
+  };
+  if (list && matchMedia("(hover: hover)").matches) {
+    list.addEventListener("pointerenter", warm, { once: true });
+    list.addEventListener("focusin", warm, { once: true });
+  }
+</script>
+
+<style>
+  .projects {
+    display: grid;
+    /* minmax(0, …) lets a long tagline truncate instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.2rem 0;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  :global(.logo) {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+  }
+
+  .name {
+    position: relative;
+    flex: none;
+    font-weight: 500;
+    /* The underline draws in from the left on hover, as the preview rises. */
+    background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+    transition: background-size 300ms cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .tagline {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /*
+   * A screenshot of the destination grows up out of the link (after uiw.tf/link-preview):
+   * the card is anchored at its bottom edge and its height opens, so the top of the page shows first.
+   */
+  .preview {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    z-index: 2;
+    width: 360px;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #111;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 18px 40px rgb(0 0 0 / 0.6);
+    translate: -50% 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      height 360ms cubic-bezier(0.2, 0.7, 0.1, 1),
+      opacity 200ms ease;
+  }
+
+  .preview :global(img) {
+    display: block;
+    width: 360px;
+    height: var(--h);
+  }
+
+  .project:hover .name,
+  .project:focus-visible .name {
+    background-size: 100% 1px;
+  }
+
+  .project:hover .preview,
+  .project:focus-visible .preview {
+    height: var(--h);
+    opacity: 1;
+  }
+
+  /* No hover on touch screens: no previews, just the link. */
+  @media (hover: none) {
+    .preview {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base title="Writing">
+  <main class="writing">
+    <a href="/" class="label">← sahil shubham</a>
+    <h1 class="sr-only">Writing</h1>
+    <p>Old notes from 2021. New writing soon.</p>
+    <ol role="list">
+      {posts.map(({ id, data }) => {
+        const day = data.date.toISOString().slice(0, 10);
+        return (
+          <li>
+            <a href={`/posts/${id}/`}>
+              <span>{data.title}</span>
+              <span class="leader" aria-hidden="true"></span>
+              <time class="label" datetime={day}>{day.replaceAll("-", ".")}</time>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </main>
+</Base>
+
+<style>
+  .writing {
+    max-width: calc(40rem + 2 * var(--pad));
+    margin-inline: auto;
+    padding: clamp(48px, 10vw, 112px) var(--pad) 72px;
+  }
+
+  p {
+    margin: 24px 0 12px;
+    color: var(--muted);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 7px;
+    color: var(--fg);
+    font-family: var(--font-sans);
+    text-decoration: none;
+  }
+
+  .leader {
+    flex: 1 0 12px;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  time {
+    white-space: nowrap;
+  }
+</style>

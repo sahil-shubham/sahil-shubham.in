@@ -1,0 +1,45 @@
+---
+import Base from "./Base.astro";
+import "../styles/prose.css";
+
+interface Props {
+  title: string;
+  date: Date;
+  description?: string | undefined;
+}
+
+const { title, date, description } = Astro.props;
+const day = date.toISOString().slice(0, 10);
+---
+
+<Base title={title} description={description}>
+  <main class="post">
+    <header>
+      <a href="/" class="label">← sahil shubham</a>
+      <h1>{title}</h1>
+      <time class="label" datetime={day}>{day.replaceAll("-", ".")}</time>
+    </header>
+    <article class="prose">
+      <slot />
+    </article>
+  </main>
+</Base>
+
+<style>
+  .post {
+    max-width: calc(40rem + 2 * var(--pad));
+    margin-inline: auto;
+    padding: clamp(48px, 10vw, 112px) var(--pad) 72px;
+    overflow-wrap: anywhere;
+  }
+
+  header {
+    margin-block-end: 36px;
+  }
+
+  h1 {
+    margin: 24px 0 4px;
+    color: var(--fg);
+    font: 500 26px/1.25 var(--font-sans);
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+/**
+ * The landscape plate: a WebGL canvas framed as an arch (rgbstudies.net style).
+ * Other components change what it shows by dispatching `plate:scene` on window
+ * with `{ scene, label }`, or `null` to return to the home plate.
+ *
+ * Not mounted right now: the home page uses the ASCII cats (Cats.astro). Kept to come back to.
+ */
+---
+
+<figure class="plate">
+  <div class="stage">
+    <canvas data-plate aria-hidden="true"></canvas>
+  </div>
+  <figcaption class="caption label">
+    <span data-plate-caption>Plate 00</span>
+    <span class="framing" role="group" aria-label="Framing">
+      <button type="button" data-framing="arch" aria-pressed="true">Arch</button>
+      <button type="button" data-framing="round" aria-pressed="false">Round</button>
+      <button type="button" data-framing="full" aria-pressed="false">Full</button>
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  import { Plate, type Framing } from "../lib/plate/plate";
+  import { scenes, sceneForHour, type SceneKey } from "../lib/plate/scenes";
+  import { decode } from "../lib/decode";
+
+  interface SceneDetail {
+    scene: SceneKey;
+    label: string;
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-plate]")!;
+  const caption = document.querySelector<HTMLElement>("[data-plate-caption]")!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-framing]")];
+
+  const home = sceneForHour(new Date().getHours());
+  const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date());
+  const homeLabel = `Plate 00 — ${scenes[home].label}, ${clock}`;
+
+  const requested = new URLSearchParams(location.search).get("framing");
+  const initial: Framing = requested === "round" || requested === "full" ? requested : "arch";
+
+  const plate = Plate.create(canvas, home, initial);
+  if (!plate) document.documentElement.classList.add("no-plate");
+
+  const press = (framing: Framing) => {
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.framing === framing));
+  };
+  press(initial);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const framing = button.dataset.framing as Framing;
+      plate?.setFraming(framing);
+      press(framing);
+      const url = new URL(location.href);
+      if (framing === "arch") url.searchParams.delete("framing");
+      else url.searchParams.set("framing", framing);
+      history.replaceState(history.state, "", url);
+    });
+  }
+
+  decode(caption, homeLabel, 900);
+  window.addEventListener("plate:scene", (event) => {
+    const detail = (event as CustomEvent<SceneDetail | null>).detail;
+    plate?.setScene(detail?.scene ?? home);
+    decode(caption, detail?.label ?? homeLabel);
+  });
+</script>
+
+<style>
+  .plate {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 14px;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: block;
+    image-rendering: pixelated;
+    touch-action: pan-y;
+  }
+
+  /* No WebGL2 (or no JS): a still arch of scanlines so the layout keeps its shape. */
+  :global(html:not(.js)) .stage::before,
+  :global(.no-plate) .stage::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    margin-inline: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 0.74;
+    border-radius: 999px 999px 0 0;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, #000 2px 4px),
+      linear-gradient(to bottom, #07103a, #1a2a70 65%, #02061c 66%);
+  }
+
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  .framing {
+    display: flex;
+    gap: 11px;
+  }
+
+  .framing button {
+    all: unset;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  .framing button:hover,
+  .framing button[aria-pressed="true"] {
+    color: var(--fg);
+  }
+
+  .framing button:focus-visible {
+    outline: 1px dashed var(--fg);
+    outline-offset: 2px;
+  }
+
+  :global(html:not(.js)) .framing,
+  :global(.no-plate) .framing {
+    display: none;
+  }
+</style>

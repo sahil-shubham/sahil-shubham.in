@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Not found">
+  <main>
+    <h1 class="label">404 — nothing here</h1>
+    <a href="/">back to the start</a>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    gap: 8px;
+    min-height: 100svh;
+    padding: var(--pad);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 400;
+  }
+</style>

@@ -1,0 +1,92 @@
+.prose {
+  color: var(--text);
+  font: 400 16px/1.7 var(--font-sans);
+}
+
+.prose p,
+.prose :is(ul, ol, blockquote, pre, table) {
+  margin: 0 0 1.25em;
+}
+
+.prose :is(h1, h2, h3) {
+  margin: 1.6em 0 0.55em;
+  color: var(--fg);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.prose h1 { font-size: 22px; }
+.prose h2 { font-size: 20px; }
+.prose h3 { font-size: 18px; }
+
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.prose li + li {
+  margin-block-start: 0.4em;
+}
+
+.prose li > :is(ul, ol) {
+  margin-block: 0.4em 0;
+}
+
+.prose blockquote {
+  padding-inline-start: 1em;
+  border-inline-start: 1px solid var(--rule);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+.prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.prose code,
+.prose pre.astro-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.25em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #111;
+  font-size: 0.9em;
+}
+
+.prose pre.astro-code {
+  padding: 16px;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.prose table {
+  border-collapse: collapse;
+}
+
+.prose :is(th, td) {
+  padding: 0.4em 0.65em;
+  border: 1px solid var(--rule);
+  text-align: start;
+}
