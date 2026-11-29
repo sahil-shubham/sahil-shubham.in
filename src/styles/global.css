@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
   /* Dark slate, from the grey-blue scale shud.in uses. */
-  --bg: #1e2125;
+  --bg: #15171a;
   /* A deeper slate for things that sit on the page: code, the preview card. */
-  --surface: #17191c;
+  --surface: #0f1113;
   --fg: rgb(235 237 239 / 0.96);
   --text: rgb(235 237 239 / 0.84);
   --muted: rgb(235 237 239 / 0.54);
-  --rule: #2b3035;
+  --rule: #25292e;
   --pad: clamp(20px, 4vw, 48px);
 }
 

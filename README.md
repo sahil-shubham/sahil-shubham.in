@@ -1,6 +1,6 @@
 # sahil-shubham.in
 
-Personal site: one page with a short about, the things I'm building, and a line of links, on dark slate, with
+Personal site: one page with a short about, the things I'm building, and a line of links, on a dark slate, with
 interaction sounds. Built with Astro 7 as a static site and deployed on Cloudflare Pages.
 
 ## Develop
