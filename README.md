@@ -1,6 +1,6 @@
 # sahil-shubham.in
 
-Personal site: one page with a short about, the things I'm building, and a line of links, on ink blue, with
+Personal site: one page with a short about, the things I'm building, and a line of links, on dark slate, with
 interaction sounds. Built with Astro 7 as a static site and deployed on Cloudflare Pages.
 
 ## Develop
@@ -32,7 +32,7 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 
 The name sits at the top of a narrow column, then the about, then the projects in a grid (three across on desktop,
 two on phones). Each project is its logo and name, with its description under them on the same left edge. One
-centred line of links closes the page. It fits one screen on desktop; on a phone the links sit just below the fold.
+centred line of smaller links closes the page. The whole page fits one screen on desktop and on a 390×664 phone.
 
 ## Sounds
 

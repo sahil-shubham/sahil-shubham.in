@@ -62,7 +62,7 @@ import { site } from "../data/site";
     color: var(--muted);
   }
 
-  /* One line of links, centred under everything. */
+  /* One line of links in smaller type, centred under everything. */
   .footer {
     margin-top: 2.75rem;
   }
@@ -74,6 +74,7 @@ import { site } from "../data/site";
     gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
+    font-size: 0.8125rem;
     list-style: none;
   }
 
@@ -87,7 +88,7 @@ import { site } from "../data/site";
 
   @media (max-width: 640px) {
     .page {
-      padding: 1.5rem 1.25rem 1.25rem;
+      padding: 1.5rem 1.25rem 0.75rem;
     }
 
     .heading {
@@ -101,7 +102,6 @@ import { site } from "../data/site";
     /* The links on one line, even on a narrow phone. */
     .links {
       gap: 0.25rem 0.8rem;
-      font-size: 0.875rem;
     }
   }
 </style>
