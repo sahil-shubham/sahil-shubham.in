@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Projects from "../components/Projects.astro";
-import SoundToggle from "../components/SoundToggle.astro";
 import { Content as About } from "../content/about.md";
 import { site } from "../data/site";
 ---
@@ -30,7 +29,6 @@ import { site } from "../data/site";
             </li>
           ))
         }
-        <li><SoundToggle /></li>
       </ul>
     </footer>
   </main>
@@ -73,7 +71,6 @@ import { site } from "../data/site";
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
     gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
@@ -101,7 +98,7 @@ import { site } from "../data/site";
       margin-top: 1.75rem;
     }
 
-    /* The links and the sound switch on one line, even on a narrow phone. */
+    /* The links on one line, even on a narrow phone. */
     .links {
       gap: 0.25rem 0.8rem;
       font-size: 0.875rem;

@@ -42,11 +42,9 @@ const ogImage = new URL("/og.png", Astro.site);
   <body>
     <slot />
     <script>
-      import { bind, setEnabled } from "cuelume";
-      import { soundOn } from "../lib/sound";
+      import { bind } from "cuelume";
 
       // cuelume's default material (glass, wood, air), the one it recommends for everyday use.
-      setEnabled(soundOn());
       bind();
     </script>
   </body>

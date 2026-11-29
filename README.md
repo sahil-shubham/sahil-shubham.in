@@ -22,7 +22,6 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 | `src/data/site.ts` | Name, description and the footer links |
 | `src/assets/logos/`, `src/assets/previews/` | Project logos (SVG) and preview screenshots (2x captures of a 1280×800 window) |
 | `src/assets/fonts/` | Inter 4.1 (upright and italic), subset to Latin with its optical size axis and alternate letterforms kept, and its licence |
-| `src/lib/sound.ts`, `src/components/SoundToggle.astro` | The sound setting and its switch; cuelume is bound in `src/layouts/Base.astro` |
 | `scripts/bench.ts` | The benchmark. `--baseline <url>` measures another site in the same run, `--only <name>` one scenario |
 | `src/lib/plate/`, `src/components/Plate.astro` | An earlier RGB-dither landscape plate. Not mounted, kept to come back to |
 | `src/content/posts/` | 2021 posts, still served at their old `/posts/<slug>/` URLs |
@@ -37,12 +36,11 @@ centred line of links closes the page. It fits one screen on desktop; on a phone
 
 ## Sounds
 
-Interaction sounds come from [cuelume](https://cuelume.dev), on its default theme (glass, wood and air). Links are
-marked with `data-cuelume-*` attributes: project and footer links tap, links between pages navigate. A mouse reaching
-a project plays a select a little quieter than a click (`src/components/Projects.astro`); browsers keep a page silent
-until its first click or key press, so hovers before that don't sound. Nothing plays by itself. The speaker icon at
-the end of the footer turns sounds off and on (turning on plays the switch's cue, which also starts audio), and the
-choice is kept in `localStorage`. On an iPhone, the Ring/Silent switch mutes them too.
+Interaction sounds come from [cuelume](https://cuelume.dev), on its default theme (glass, wood and air), bound in
+`src/layouts/Base.astro`. Links are marked with `data-cuelume-*` attributes: project and footer links tap, links
+between pages navigate. A mouse reaching a project plays a select a little quieter than a click
+(`src/components/Projects.astro`); browsers keep a page silent until its first click or key press, so hovers before
+that don't sound. Nothing plays by itself, and there is no switch. On an iPhone, the Ring/Silent switch mutes them.
 
 ## Project previews
 
