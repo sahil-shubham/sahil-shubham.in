@@ -1,6 +1,8 @@
 .prose {
   color: var(--text);
-  font: 400 16px/1.7 var(--font-sans);
+  /* Longhands: the `font` shorthand would reset the body's letterforms and optical size. */
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .prose p,

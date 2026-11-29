@@ -19,7 +19,7 @@ import { site } from "../data/site";
       <Projects />
     </section>
 
-    <footer class="footer" data-cuelume-emphasis="subtle">
+    <footer class="footer">
       <ul class="links">
         {
           site.links.map((link) => (
@@ -37,32 +37,25 @@ import { site } from "../data/site";
 </Base>
 
 <style>
-  /* The faint grid behind the home page, anchored to the top-left of the document. */
-  :global(html) {
-    background-image:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 12px 12px;
-  }
-
   .page {
-    position: relative;
-    z-index: 1;
     max-width: 42rem;
     margin-inline: auto;
     padding: clamp(3rem, 14vh, 8rem) 1.5rem 3rem;
   }
 
-  /* The name in the text face, larger and heavier than the text so it reads as the page's title. */
+  /* The name as shud.in sets his: the text's size and face, semibold. */
   .name {
     margin: 0 0 1.25rem;
-    font: 600 1.25rem/1.4 var(--font-sans);
-    letter-spacing: -0.02em;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
     color: var(--fg);
   }
 
+  /* `pretty` keeps a paragraph from ending on a single word. */
   .about :global(p) {
     margin: 0 0 1em;
+    text-wrap: pretty;
   }
 
   .heading {
@@ -80,6 +73,7 @@ import { site } from "../data/site";
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
     gap: 0.25rem 1.25rem;
     margin: 0;
     padding: 0;
@@ -107,7 +101,7 @@ import { site } from "../data/site";
       margin-top: 1.75rem;
     }
 
-    /* Six short items on one line, even on a narrow phone. */
+    /* The links and the sound switch on one line, even on a narrow phone. */
     .links {
       gap: 0.25rem 0.8rem;
       font-size: 0.875rem;

@@ -39,6 +39,8 @@ const items = await Promise.all(
 </ul>
 
 <script>
+  import { play } from "cuelume";
+
   // The first time a mouse reaches any project list, fetch and decode every preview, so by the
   // time it settles on a row its screenshot is ready rather than opening blank.
   const lists = [...document.querySelectorAll<HTMLElement>(".projects")];
@@ -54,6 +56,18 @@ const items = await Promise.all(
     for (const list of lists) {
       list.addEventListener("pointerenter", warm, { once: true });
       list.addEventListener("focusin", warm, { once: true });
+    }
+
+    // A select as a mouse reaches each project, a little quieter than a click, at most one per 150 ms
+    // so a sweep across the grid isn't a burst. Browsers keep a page silent until its first click or
+    // key press, so hovers before that make no sound.
+    let lastHover = -Infinity;
+    for (const project of document.querySelectorAll<HTMLElement>(".project")) {
+      project.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || event.timeStamp - lastHover < 150) return;
+        lastHover = event.timeStamp;
+        play("select", { volume: 0.7 });
+      });
     }
   }
 </script>

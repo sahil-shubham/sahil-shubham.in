@@ -40,6 +40,9 @@ const day = date.toISOString().slice(0, 10);
   h1 {
     margin: 24px 0 4px;
     color: var(--fg);
-    font: 500 26px/1.25 var(--font-sans);
+    /* Longhands: the `font` shorthand would reset the body's letterforms and optical size. */
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
   }
 </style>

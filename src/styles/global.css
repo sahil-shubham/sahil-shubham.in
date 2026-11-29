@@ -8,7 +8,6 @@
   --text: rgb(236 241 252 / 0.84);
   --muted: rgb(236 241 252 / 0.54);
   --rule: #243152;
-  --grid: rgb(236 241 252 / 0.05);
   --pad: clamp(20px, 4vw, 48px);
 }
 
@@ -26,12 +25,15 @@ html {
   interpolate-size: allow-keywords;
 }
 
-/* Type after astro-chiri: Inter with ss03, slightly tight, generous leading. */
+/*
+ * Type after shud.in: Inter at its display optical size, with its alternate one, six and nine, round quotes and
+ * commas, and spacing for capitals.
+ */
 body {
   margin: 0;
   font: 400 15px/1.75 var(--font-sans);
-  letter-spacing: -0.02em;
-  font-feature-settings: "ss03" 1;
+  font-feature-settings: "cv01", "cv03", "cv04", "ss03", "cpsp";
+  font-variation-settings: "opsz" 32;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
