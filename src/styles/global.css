@@ -38,6 +38,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Phones get shud.in's phone size: 14px on a 24px line. */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+
 em {
   font-style: italic;
 }

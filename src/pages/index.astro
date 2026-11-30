@@ -13,8 +13,8 @@ import { site } from "../data/site";
       <About />
     </section>
 
-    <section aria-labelledby="work-title">
-      <h2 id="work-title" class="heading">A few things I'm building</h2>
+    <section class="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="sr-only">Projects</h2>
       <Projects />
     </section>
 
@@ -56,10 +56,9 @@ import { site } from "../data/site";
     text-wrap: pretty;
   }
 
-  .heading {
-    margin: 2.25rem 0 1rem;
-    font: inherit;
-    color: var(--muted);
+  /* The about's last line introduces the projects, so they need no visible heading. */
+  .work {
+    margin-top: 1.5rem;
   }
 
   /* One line of links in smaller type, centred under everything. */
@@ -91,12 +90,13 @@ import { site } from "../data/site";
       padding: 1.5rem 1.25rem 0.75rem;
     }
 
-    .heading {
-      margin-top: 1.75rem;
+    /* Tighter than desktop so the whole page fits one phone screen. */
+    .work {
+      margin-top: 1rem;
     }
 
     .footer {
-      margin-top: 1.75rem;
+      margin-top: 1.25rem;
     }
 
     /* The links on one line, even on a narrow phone. */
