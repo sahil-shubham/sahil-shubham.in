@@ -1,3 +1,5 @@
-Making things, mostly software. Now managing agents at [South Park Commons](https://www.southparkcommons.com).
+I've been working on context since before anyone called it that.
 
-I've always liked small teams and problems that make sense. I worked on personalized search at Felvin when Google started dying, knowledge management at Workduck for teams that kept jumping from one tool to the next, and an intelligence layer inside your financial models in Excel at FinsynthAI.
+In 2021 it was for people searching: [Felvin](https://github.com/felvin-search/instant-apps) answered each query with an app made for it, before generative AI made that normal. Then for teams at Workduck, and for analysts reading decades of company filings inside Excel at [FinsynthAI](https://finsynth.ai). I was among the first engineers at each.
+
+Now it's for agents. At [South Park Commons](https://www.southparkcommons.com), I make sure ours get exactly the context a task needs; get that right, and the model matters far less. Outside work, I'm building these:
