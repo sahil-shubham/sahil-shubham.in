@@ -50,10 +50,10 @@ import { site } from "../data/site";
     color: var(--fg);
   }
 
-  /* `pretty` keeps a paragraph from ending on a single word. */
   .about :global(p) {
     margin: 0 0 1em;
-    text-wrap: pretty;
+    /* No `text-wrap: pretty`: Safari evens out every line with it, ending lines well short of the column.
+       about.md binds each paragraph's last two words with &nbsp; instead, so none ends on one word. */
   }
 
   /* The about's last line introduces the projects, so they need no visible heading. */
