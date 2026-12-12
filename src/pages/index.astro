@@ -8,19 +8,7 @@ import { site } from "../data/site";
 
 <Base>
   <main class="page">
-    <header>
-      <h1>{site.name}</h1>
-      <nav aria-label="Contact" data-cuelume-emphasis="subtle">
-        {site.links.map((link) => <a href={link.href} data-cuelume-tap>{link.label}</a>)}
-      </nav>
-      <button id="sound" type="button" aria-label="Sound effects" aria-pressed="true" title="Mute sounds">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 7.5h3L9.5 4v12L5 12.5H2z" />
-          <path class="waves" d="M13 7a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11" />
-          <path class="mute" d="m13 8 4 4m0-4-4 4" />
-        </svg>
-      </button>
-    </header>
+    <h1>{site.name}</h1>
 
     <div class="about">
       <About />
@@ -35,16 +23,15 @@ import { site } from "../data/site";
       </div>
       <ul id="roles">
         {
-          experience.map(({ company, href, role, years, description, short, detail }) => (
+          experience.map(({ company, href, description, short, detail }) => (
             <li>
               <div class="company">
                 {href ? <a href={href} data-cuelume-tap>{company}</a> : company}
-                <span class="role">{role} · {years}</span>
               </div>
               <div>
                 <p class="pitch">{description}</p>
                 <p class="short">{short}</p>
-                <div class="detail"><p>{detail}</p></div>
+                <div class="detail"><p set:html={detail} /></div>
               </div>
             </li>
           ))
@@ -56,6 +43,18 @@ import { site } from "../data/site";
       <h2 id="work-title">Projects</h2>
       <Projects />
     </section>
+
+    <footer>
+      <ul class="links">
+        {
+          site.links.map((link) => (
+            <li>
+              <a href={link.href} data-cuelume-tap>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </footer>
   </main>
 </Base>
 
@@ -78,7 +77,7 @@ import { site } from "../data/site";
     line-height: 1.55;
   }
 
-  header, nav, .heading {
+  .heading {
     display: flex;
     align-items: center;
   }
@@ -94,20 +93,10 @@ import { site } from "../data/site";
   }
 
   h1 {
-    margin-right: auto;
     font-weight: 600;
   }
 
-  nav, button, .role {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  nav {
-    gap: 0.25rem;
-  }
-
-  button, nav a {
+  button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -115,36 +104,24 @@ import { site } from "../data/site";
     padding: 0 0.5rem;
     border-radius: 0.4rem;
     transition: color 150ms, background-color 150ms, transform 150ms;
-  }
-
-  nav a {
-    min-width: 1.5rem;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
     font-family: inherit;
+    font-size: 0.8125rem;
+    color: var(--muted);
     background: none;
     border: 0;
     cursor: pointer;
     margin-right: -0.5rem;
   }
 
-  #sound {
-    margin-left: 0.25rem;
-  }
-
-  button:is(:hover, :focus-visible), nav a:is(:hover, :focus-visible) {
+  button:is(:hover, :focus-visible) {
     color: var(--fg);
     background-color: rgb(255 255 255 / 0.06);
   }
 
-  button:active, nav a:active {
+  button:active {
     transform: scale(0.96);
   }
 
-  #sound[aria-pressed="true"] .mute, #sound[aria-pressed="false"] .waves,
   :global(html:not(.js)) button {
     display: none;
   }
@@ -201,14 +178,7 @@ import { site } from "../data/site";
   }
 
   .company {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
     margin-bottom: 0.125rem;
-  }
-
-  .role {
-    font-weight: 400;
   }
 
   .pitch {
@@ -243,14 +213,34 @@ import { site } from "../data/site";
     margin-bottom: 0.5rem;
   }
 
+  /* One line of links in smaller type, centred under everything. */
+  footer {
+    margin-top: 2.75rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--muted);
+  }
+
+  .links a:hover {
+    color: var(--fg);
+  }
+
   @media (max-width: 640px) {
     .page {
       --row-gap: clamp(0.5rem, 6svh - 2rem, 1.5rem);
       padding: var(--row-gap) min(5vw, 1.5rem);
-    }
-
-    header {
-      flex-wrap: wrap;
     }
 
     h1 {
@@ -262,15 +252,7 @@ import { site } from "../data/site";
       font-weight: 600;
     }
 
-    nav {
-      order: 1;
-      flex-basis: 100%;
-      margin-left: -0.5rem;
-      gap: 0.75rem;
-      font-size: inherit;
-    }
-
-    button, nav a {
+    button {
       min-height: clamp(2rem, 5svh, 2.75rem);
     }
 
@@ -288,6 +270,15 @@ import { site } from "../data/site";
 
     .work h2 {
       margin-bottom: 0.25rem;
+    }
+
+    footer {
+      margin-top: calc(var(--row-gap) + 0.75rem);
+    }
+
+    /* The links on one line, even on a narrow phone. */
+    .links {
+      gap: 0.25rem 0.8rem;
     }
   }
 

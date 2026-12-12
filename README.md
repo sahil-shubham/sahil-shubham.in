@@ -18,9 +18,9 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 | Path | What |
 | --- | --- |
 | `src/content/about.md` | The about text |
-| `src/data/experience.ts` | Previous roles, company descriptions and the extra text under Details |
+| `src/data/experience.ts` | Previous companies, their descriptions and the extra text under Details |
 | `src/data/projects.ts` | Projects: name, description, link, logo and hover preview. Right Hand Crew is listed by its exact trade name |
-| `src/data/site.ts` | Name, description and contact links |
+| `src/data/site.ts` | Name, description and the footer links |
 | `src/assets/logos/`, `src/assets/previews/` | Project logos (SVG) and preview screenshots (2x captures of a 1280×800 window) |
 | `src/assets/fonts/` | Inter 4.1 (upright and italic), subset to Latin with its optical size axis and alternate letterforms kept, and its licence |
 | `scripts/bench.ts` | The benchmark. `--baseline <url>` measures another site in the same run, `--only <name>` one scenario |
@@ -31,16 +31,16 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 
 ## Layout
 
-Previously shows each company, role, years and a one-line description. Details reveals the work behind
-each role. Phones use shorter descriptions, put contact links below the name and show each project’s
-description below its title. The whole project row is a link. The default view fits one screen on
-desktop and on a 390×664 phone.
+Previously shows each company with a one-line description. Details reveals the work I did there.
+Phones use shorter descriptions and show each project’s description below its title. The whole
+project row is a link. One centred line of smaller links closes the page. The default view fits one
+screen on desktop and on a 390×664 phone.
 
 ## Sounds
 
 [cuelume](https://cuelume.dev) provides the tap for links, quiet project hover cues and the sounds for
-opening and closing Details. Nothing plays on arrival. The speaker in the header mutes sounds
-across the site and remembers the setting in this browser.
+opening and closing Details. Nothing plays on arrival, and there is no switch. On an iPhone, the
+Ring/Silent switch mutes them.
 
 ## Project previews
 
