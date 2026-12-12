@@ -21,17 +21,15 @@ const items = await Promise.all(
       <li>
         <a class="project" href={href} data-cuelume-tap>
           <Logo class="logo" width={16} height={16} aria-hidden="true" />
-          <span class="title">
-            <span class="name">{name}</span>
-            <span class="arrow" aria-hidden="true">
-              ↗
-            </span>
-            <span class="preview" aria-hidden="true" style={`--h: ${height}px`}>
-              {/* No src until a mouse reaches a list (see below): phones never download these. */}
-              <img data-src={image.src} data-srcset={image.srcSet.attribute} sizes={`${PREVIEW_W}px`} width={PREVIEW_W} height={height} alt="" decoding="async" />
-            </span>
-          </span>
+          <span class="name">{name}</span>
           <span class="description">{description}</span>
+          <span class="arrow" aria-hidden="true">
+            ↗
+          </span>
+          <span class="preview" aria-hidden="true" style={`--h: ${height}px`}>
+            {/* No src until a mouse reaches a list (see below): phones never download these. */}
+            <img data-src={image.src} data-srcset={image.srcSet.attribute} sizes={`${PREVIEW_W}px`} width={PREVIEW_W} height={height} alt="" decoding="async" />
+          </span>
         </a>
       </li>
     ))
@@ -59,12 +57,16 @@ const items = await Promise.all(
     }
 
     // A select as a mouse reaches each project, a little quieter than a click, at most one per 150 ms
-    // so a sweep across the grid isn't a burst. Browsers keep a page silent until its first click or
-    // key press, so hovers before that make no sound.
+    // so a sweep across the index isn't a burst. Silent until the visitor has clicked or pressed a
+    // key, so a pointer resting where the page loads doesn't sound on arrival.
+    let interacted = false;
+    for (const type of ["pointerdown", "keydown"]) {
+      addEventListener(type, () => (interacted = true), { once: true, capture: true });
+    }
     let lastHover = -Infinity;
     for (const project of document.querySelectorAll<HTMLElement>(".project")) {
       project.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse" || event.timeStamp - lastHover < 150) return;
+        if (!interacted || event.pointerType !== "mouse" || event.timeStamp - lastHover < 150) return;
         lastHover = event.timeStamp;
         play("select", { volume: 0.7 });
       });
@@ -73,34 +75,43 @@ const items = await Promise.all(
 </script>
 
 <style>
-  /* One grid: three across on desktop, two on phones, every item on the same left edges. */
+  /* A compact index: one row per project, each row the link. */
   .projects {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    line-height: 1.6;
   }
 
-  @media (max-width: 640px) {
-    .projects {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem 1.25rem;
-      font-size: 0.875rem;
-      line-height: 1.5;
-    }
-  }
-
-  /* Logo beside the name; the description runs the column's full width, on the logo's left edge. */
+  /*
+   * Logo and name left, description right, arrow at the far edge. The row reaches 0.5rem into the
+   * page padding so its highlight has room while the logos stay on the text's left edge.
+   */
   .project {
+    position: relative;
     display: grid;
-    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-columns: 16px auto minmax(0, 1fr) 0.75rem;
     column-gap: 0.625rem;
     align-items: center;
+    margin-inline: -0.5rem;
+    padding: 0.5rem;
+    border-radius: 8px;
     color: var(--fg);
+    line-height: 1.5;
     text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .project:hover,
+  .project:focus-visible {
+    background: rgb(235 237 239 / 0.06);
+  }
+
+  .project:active {
+    background: rgb(235 237 239 / 0.1);
+  }
+
+  .project:focus-visible {
+    outline-offset: 0;
   }
 
   :global(.logo) {
@@ -109,44 +120,66 @@ const items = await Promise.all(
     border-radius: 3px;
   }
 
-  .title {
-    position: relative;
-    font-weight: 500;
-  }
-
   .name {
-    text-decoration: underline 1px;
-    text-decoration-color: rgb(255 255 255 / 0.3);
-    text-underline-offset: 3px;
-  }
-
-  .arrow {
-    margin-left: 0.25em;
-    color: var(--muted);
-    font-size: 0.85em;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .description {
-    grid-column: 1 / -1;
-    margin-top: 0.125rem;
     color: var(--muted);
+    font-size: 0.875rem;
+    text-align: right;
+    text-wrap: pretty;
+    transition: color 150ms ease;
   }
 
-  .project:hover .name,
-  .project:focus-visible .name {
-    text-decoration-color: currentColor;
+  .project:hover .description,
+  .project:focus-visible .description {
+    color: var(--text);
+  }
+
+  .arrow {
+    color: var(--muted);
+    font-size: 0.85em;
+    opacity: 0.6;
+    transition:
+      translate 150ms ease,
+      opacity 150ms ease;
+  }
+
+  .project:hover .arrow,
+  .project:focus-visible .arrow {
+    translate: 2px -2px;
+    opacity: 1;
+  }
+
+  .project:active .arrow {
+    translate: 3px -3px;
+  }
+
+  @media (max-width: 640px) {
+    .project {
+      padding-block: 0.4375rem;
+      column-gap: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .description {
+      font-size: 0.8125rem;
+    }
   }
 
   /*
-   * A screenshot of the destination grows up out of the link (after uiw.tf/link-preview):
-   * the card is anchored at its bottom edge and its height opens, so the top of the page shows first.
+   * A screenshot of the destination grows up out of the row (after uiw.tf/link-preview): the card is
+   * anchored at its bottom edge and its height opens, so the top of the page shows first. It never
+   * outgrows the row, so a narrow window can't overflow.
    */
   .preview {
     position: absolute;
-    bottom: calc(100% + 0.75rem);
-    left: 50%;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
     z-index: 2;
-    width: 360px;
+    width: min(360px, 100%);
     height: 0;
     overflow: hidden;
     border-radius: 10px;
@@ -154,7 +187,6 @@ const items = await Promise.all(
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.1),
       0 18px 40px rgb(0 0 0 / 0.6);
-    translate: -50% 0;
     opacity: 0;
     pointer-events: none;
     transition:
@@ -164,8 +196,10 @@ const items = await Promise.all(
 
   .preview img {
     display: block;
-    width: 360px;
+    width: 100%;
     height: var(--h);
+    object-fit: cover;
+    object-position: top;
   }
 
   .project:hover .preview,

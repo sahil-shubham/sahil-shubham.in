@@ -2,106 +2,313 @@
 import Base from "../layouts/Base.astro";
 import Projects from "../components/Projects.astro";
 import { Content as About } from "../content/about.md";
+import { experience } from "../data/experience";
 import { site } from "../data/site";
 ---
 
 <Base>
   <main class="page">
-    <h1 class="name">{site.name}</h1>
+    <header>
+      <h1>{site.name}</h1>
+      <nav aria-label="Contact" data-cuelume-emphasis="subtle">
+        {site.links.map((link) => <a href={link.href} data-cuelume-tap>{link.label}</a>)}
+      </nav>
+      <button id="sound" type="button" aria-label="Sound effects" aria-pressed="true" title="Mute sounds">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 7.5h3L9.5 4v12L5 12.5H2z" />
+          <path class="waves" d="M13 7a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11" />
+          <path class="mute" d="m13 8 4 4m0-4-4 4" />
+        </svg>
+      </button>
+    </header>
 
-    <section class="about" aria-label="About">
+    <div class="about">
       <About />
-    </section>
+    </div>
 
-    <section class="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="sr-only">Projects</h2>
-      <Projects />
-    </section>
-
-    <footer class="footer">
-      <ul class="links">
+    <section class="experience" aria-labelledby="experience-title">
+      <div class="heading">
+        <h2 id="experience-title">Previously</h2>
+        <button id="details" type="button" aria-controls="roles" aria-expanded="false">
+          Details <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <ul id="roles">
         {
-          site.links.map((link) => (
+          experience.map(({ company, href, role, description, detail }) => (
             <li>
-              <a href={link.href} data-cuelume-tap>
-                {link.label}
-              </a>
+              <div class="company">
+                {href ? <a href={href} data-cuelume-tap>{company}</a> : company}
+                <span class="role">{role}</span>
+              </div>
+              <div>
+                <p>{description}</p>
+                <div class="detail"><p>{detail}</p></div>
+              </div>
             </li>
           ))
         }
       </ul>
-    </footer>
+    </section>
+
+    <section class="work" aria-labelledby="work-title">
+      <h2 id="work-title">Projects</h2>
+      <Projects />
+    </section>
   </main>
 </Base>
 
+<script>
+  import { play } from "cuelume";
+
+  const details = document.querySelector<HTMLButtonElement>("#details")!;
+  details.addEventListener("click", () => {
+    const open = details.ariaExpanded !== "true";
+    details.ariaExpanded = String(open);
+    play(open ? "open" : "close", { emphasis: "subtle" });
+  });
+</script>
+
 <style>
   .page {
-    max-width: 42rem;
+    max-width: 40rem;
     margin-inline: auto;
-    padding: clamp(3rem, 14vh, 8rem) 1.5rem 3rem;
+    padding: clamp(2rem, 9vh, 6rem) 1.5rem 2rem;
+    line-height: 1.55;
   }
 
-  /* The name as shud.in sets his: the text's size and face, semibold. */
-  .name {
-    margin: 0 0 1.25rem;
+  header, nav, .heading {
+    display: flex;
+    align-items: center;
+  }
+
+  h1, h2, p, .about :global(p) {
+    margin: 0;
+  }
+
+  h1, h2, .company {
     font-size: inherit;
-    font-weight: 600;
-    line-height: inherit;
+    font-weight: 500;
     color: var(--fg);
   }
 
-  .about :global(p) {
-    margin: 0 0 1em;
-    /* No `text-wrap: pretty`: Safari evens out every line with it, ending lines well short of the column.
-       about.md binds each paragraph's last two words with &nbsp; instead, so none ends on one word. */
+  h1 {
+    margin-right: auto;
+    font-weight: 600;
   }
 
-  /* The about's last line introduces the projects, so they need no visible heading. */
-  .work {
-    margin-top: 1.5rem;
-  }
-
-  /* One line of links in smaller type, centred under everything. */
-  .footer {
-    margin-top: 2.75rem;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1.25rem;
-    margin: 0;
-    padding: 0;
+  nav, button, .role {
     font-size: 0.8125rem;
-    list-style: none;
-  }
-
-  .links a {
     color: var(--muted);
   }
 
-  .links a:hover {
+  nav {
+    gap: 0.25rem;
+  }
+
+  button, nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 0.4rem;
+    transition: color 150ms, background-color 150ms, transform 150ms;
+  }
+
+  nav a {
+    min-width: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    margin-right: -0.5rem;
+  }
+
+  #sound {
+    margin-left: 0.25rem;
+  }
+
+  button:is(:hover, :focus-visible), nav a:is(:hover, :focus-visible) {
     color: var(--fg);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  button:active, nav a:active {
+    transform: scale(0.96);
+  }
+
+  #sound[aria-pressed="true"] .mute, #sound[aria-pressed="false"] .waves,
+  :global(html:not(.js)) button {
+    display: none;
+  }
+
+  .about {
+    margin-top: 1.25rem;
+  }
+
+  .about :global(a) {
+    white-space: nowrap;
+  }
+
+  section {
+    margin-top: 2rem;
+  }
+
+  .heading {
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  #details {
+    gap: 0.4rem;
+  }
+
+  #details span {
+    display: grid;
+    align-items: center;
+    width: 10px;
+  }
+
+  #details span::before, #details span::after {
+    content: "";
+    grid-area: 1 / 1;
+    height: 1px;
+    background: currentColor;
+  }
+
+  #details span::after {
+    transform: rotate(90deg);
+    transition: transform 160ms;
+  }
+
+  #details[aria-expanded="true"] span::after {
+    transform: none;
+  }
+
+  #roles {
+    display: grid;
+    gap: 1.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #roles li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.25rem;
+  }
+
+  .role {
+    display: block;
+    font-weight: 400;
+  }
+
+  #roles p {
+    text-wrap: pretty;
+  }
+
+  .detail {
+    --slide: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: grid;
+    grid-template-rows: 1fr;
+    margin-top: 0.5rem;
+    color: var(--muted);
+    transition: grid-template-rows var(--slide), margin-top var(--slide), opacity 200ms ease, visibility 300ms;
+  }
+
+  .detail p {
+    overflow: hidden;
+  }
+
+  :global(.js) .experience:has([aria-expanded="false"]) .detail {
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .work h2 {
+    margin-bottom: 0.5rem;
   }
 
   @media (max-width: 640px) {
     .page {
-      padding: 1.5rem 1.25rem 0.75rem;
+      padding: 1.5rem 1.25rem 1rem;
+      line-height: 1.5;
     }
 
-    /* Tighter than desktop so the whole page fits one phone screen. */
-    .work {
-      margin-top: 1rem;
+    nav {
+      gap: 0;
     }
 
-    .footer {
+    nav a {
+      padding-inline: 0.375rem;
+    }
+
+    #sound {
+      margin-left: 0;
+    }
+
+    .about {
+      margin-top: 0.875rem;
+    }
+
+    section {
       margin-top: 1.25rem;
     }
 
-    /* The links on one line, even on a narrow phone. */
-    .links {
-      gap: 0.25rem 0.8rem;
+    .heading {
+      margin-bottom: 0.5rem;
+    }
+
+    #roles {
+      gap: 0.875rem;
+    }
+
+    #roles li {
+      grid-template-columns: 1fr;
+      gap: 0.125rem;
+    }
+
+    .company {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .work h2 {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .page {
+      padding-inline: 1rem;
+    }
+
+    nav a {
+      padding-inline: 0.25rem;
+    }
+  }
+
+  @media (max-width: 640px) and (max-height: 720px) {
+    .page {
+      padding-block: 0.75rem 0.5rem;
+    }
+
+    .about, section {
+      margin-top: 0.75rem;
+    }
+
+    #roles {
+      gap: 0.625rem;
     }
   }
 </style>

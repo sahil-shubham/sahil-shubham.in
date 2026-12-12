@@ -1,7 +1,7 @@
 # sahil-shubham.in
 
-Personal site: one page with a short about, the things I'm building, and a line of links, on a dark slate, with
-interaction sounds. Built with Astro 7 as a static site and deployed on Cloudflare Pages.
+Personal site: a short introduction, previous roles, and an index of projects on one page.
+Built with Astro 7 as a static site and deployed on Cloudflare Pages.
 
 ## Develop
 
@@ -18,8 +18,9 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 | Path | What |
 | --- | --- |
 | `src/content/about.md` | The about text |
+| `src/data/experience.ts` | Previous roles, company descriptions and the extra text under Details |
 | `src/data/projects.ts` | Projects: name, description, link, logo and hover preview. Right Hand Crew is listed by its exact trade name |
-| `src/data/site.ts` | Name, description and the footer links |
+| `src/data/site.ts` | Name, description and contact links |
 | `src/assets/logos/`, `src/assets/previews/` | Project logos (SVG) and preview screenshots (2x captures of a 1280×800 window) |
 | `src/assets/fonts/` | Inter 4.1 (upright and italic), subset to Latin with its optical size axis and alternate letterforms kept, and its licence |
 | `scripts/bench.ts` | The benchmark. `--baseline <url>` measures another site in the same run, `--only <name>` one scenario |
@@ -30,17 +31,15 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 
 ## Layout
 
-The name sits at the top of a narrow column, then the about, then the projects in a grid (three across on desktop,
-two on phones). Each project is its logo and name, with its description under them on the same left edge. One
-centred line of smaller links closes the page. The whole page fits one screen on desktop and on a 390×664 phone.
+Contact links and the sound switch sit beside the name. Previously lists the companies and roles; Details
+expands the work behind each one. Each project is a single link with its logo, name and description.
+The default view fits one screen on desktop and on a 390×664 phone.
 
 ## Sounds
 
-Interaction sounds come from [cuelume](https://cuelume.dev), on its default theme (glass, wood and air), bound in
-`src/layouts/Base.astro`. Links are marked with `data-cuelume-*` attributes: project and footer links tap, links
-between pages navigate. A mouse reaching a project plays a select a little quieter than a click
-(`src/components/Projects.astro`); browsers keep a page silent until its first click or key press, so hovers before
-that don't sound. Nothing plays by itself, and there is no switch. On an iPhone, the Ring/Silent switch mutes them.
+[cuelume](https://cuelume.dev) provides the tap for links, quiet project hover cues and the sounds for
+opening and closing Details. Nothing plays on arrival. The speaker beside the contact links mutes sounds
+across the site and remembers the setting in this browser.
 
 ## Project previews
 

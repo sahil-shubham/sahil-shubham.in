@@ -12,7 +12,6 @@ import unrotPreview from "../assets/previews/unrot.webp";
 
 export interface Project {
   name: string;
-  /** One sentence, shown under the name. */
   description: string;
   href: string;
   logo: typeof bhattiLogo;
@@ -22,37 +21,37 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    // Spelled exactly as the trade name: Meta's display-name review matches it against this page.
-    name: "Right Hand Crew",
-    description: "Back-office operations for transport businesses.",
-    href: "https://righthandcrew.ai",
-    logo: rightHandCrewLogo,
-    preview: rightHandCrewPreview,
-  },
-  {
     name: "bhatti",
-    description: "Self-hostable microVMs for your agents.",
+    description: "Self-hosted microVMs for agents",
     href: "https://bhatti.sh",
     logo: bhattiLogo,
     preview: bhattiPreview,
   },
   {
-    name: "pile",
-    description: "A place to write, with an agent beside you.",
-    href: "https://pile.quest",
-    logo: pileLogo,
-    preview: pilePreview,
+    // Spelled exactly as the trade name: Meta's display-name review matches it against this page.
+    name: "Right Hand Crew",
+    description: "A WhatsApp back office for transporters",
+    href: "https://righthandcrew.ai",
+    logo: rightHandCrewLogo,
+    preview: rightHandCrewPreview,
   },
   {
     name: "spoiler",
-    description: "Read session replays instead of watching them.",
+    description: "Session replays as searchable text",
     href: "https://spoiler.sh",
     logo: spoilerLogo,
     preview: spoilerPreview,
   },
   {
+    name: "pile",
+    description: "Daily writing in plain Markdown files",
+    href: "https://pile.quest",
+    logo: pileLogo,
+    preview: pilePreview,
+  },
+  {
     name: "unrot",
-    description: "Do something with the reels you saved.",
+    description: "Saved reels and tweets, sorted by intent",
     href: "https://github.com/sahil-shubham/unrot",
     logo: githubLogo,
     preview: unrotPreview,

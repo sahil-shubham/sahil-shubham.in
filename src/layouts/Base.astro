@@ -42,10 +42,33 @@ const ogImage = new URL("/og.png", Astro.site);
   <body>
     <slot />
     <script>
-      import { bind } from "cuelume";
+      import { bind, play, setEnabled } from "cuelume";
 
-      // cuelume's default material (glass, wood, air), the one it recommends for everyday use.
       bind();
+
+      let preferences: Storage | undefined;
+      try {
+        preferences = window.localStorage;
+      } catch {
+        // With site storage blocked, the switch still works for this page.
+      }
+
+      const sound = document.querySelector<HTMLButtonElement>("#sound");
+      function setSound(enabled: boolean) {
+        setEnabled(enabled);
+        if (sound) {
+          sound.ariaPressed = String(enabled);
+          sound.title = enabled ? "Mute sounds" : "Enable sounds";
+        }
+      }
+
+      sound?.addEventListener("click", () => {
+        const enabled = sound.ariaPressed !== "true";
+        setSound(enabled);
+        if (enabled) play("toggle", { emphasis: "subtle" });
+        preferences?.setItem("sound", enabled ? "on" : "off");
+      });
+      setSound(preferences?.getItem("sound") !== "off");
     </script>
   </body>
 </html>
