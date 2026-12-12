@@ -31,14 +31,14 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 
 ## Layout
 
-Contact links and the sound switch sit beside the name. Previously lists the companies and roles; Details
-expands the work behind each one. Each project is a single link with its logo, name and description.
-The default view fits one screen on desktop and on a 390×664 phone.
+Previously lists companies and roles. Details expands the work behind each one. On phones it also reveals
+the company descriptions. Contact links sit below the name on phones, and each project’s description sits
+below its title. The whole project row is a link. The default view fits one screen on desktop and on a 390×664 phone.
 
 ## Sounds
 
 [cuelume](https://cuelume.dev) provides the tap for links, quiet project hover cues and the sounds for
-opening and closing Details. Nothing plays on arrival. The speaker beside the contact links mutes sounds
+opening and closing Details. Nothing plays on arrival. The speaker in the header mutes sounds
 across the site and remembers the setting in this browser.
 
 ## Project previews

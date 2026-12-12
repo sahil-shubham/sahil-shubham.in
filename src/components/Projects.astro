@@ -159,13 +159,17 @@ const items = await Promise.all(
 
   @media (max-width: 640px) {
     .project {
-      padding-block: 0.4375rem;
-      column-gap: 0.5rem;
-      line-height: 1.35;
+      grid-template-columns: 16px 1fr 0.75rem;
+      padding-block: calc(var(--row-gap) / 2);
     }
 
     .description {
-      font-size: 0.8125rem;
+      grid-column: 2 / -1;
+      text-align: left;
+    }
+
+    .arrow {
+      grid-area: 1 / 3;
     }
   }
 
