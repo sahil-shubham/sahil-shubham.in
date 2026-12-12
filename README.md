@@ -31,9 +31,10 @@ pnpm bench        # build, then measure load, frame rate, main-thread cost and a
 
 ## Layout
 
-Previously lists companies and roles. Details expands the work behind each one. On phones it also reveals
-the company descriptions. Contact links sit below the name on phones, and each project’s description sits
-below its title. The whole project row is a link. The default view fits one screen on desktop and on a 390×664 phone.
+Previously shows each company, role, years and a one-line description. Details reveals the work behind
+each role. Phones use shorter descriptions, put contact links below the name and show each project’s
+description below its title. The whole project row is a link. The default view fits one screen on
+desktop and on a 390×664 phone.
 
 ## Sounds
 

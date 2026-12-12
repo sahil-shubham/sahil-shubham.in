@@ -35,14 +35,15 @@ import { site } from "../data/site";
       </div>
       <ul id="roles">
         {
-          experience.map(({ company, href, role, description, detail }) => (
+          experience.map(({ company, href, role, years, description, short, detail }) => (
             <li>
               <div class="company">
                 {href ? <a href={href} data-cuelume-tap>{company}</a> : company}
-                <span class="role">{role}</span>
+                <span class="role">{role} · {years}</span>
               </div>
               <div>
-                <div class="pitch"><p>{description}</p></div>
+                <p class="pitch">{description}</p>
+                <p class="short">{short}</p>
                 <div class="detail"><p>{detail}</p></div>
               </div>
             </li>
@@ -199,32 +200,36 @@ import { site } from "../data/site";
     list-style: none;
   }
 
-  #roles li {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 1.25rem;
+  .company {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.125rem;
   }
 
   .role {
-    display: block;
     font-weight: 400;
   }
 
-  #roles p {
-    overflow: hidden;
+  .pitch {
     text-wrap: pretty;
   }
 
-  .pitch, .detail {
-    --slide: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
-    display: grid;
-    grid-template-rows: 1fr;
-    transition: grid-template-rows var(--slide), margin-top var(--slide), opacity 200ms ease, visibility 300ms;
+  .short {
+    display: none;
   }
 
   .detail {
+    --slide: 300ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: grid;
+    grid-template-rows: 1fr;
     margin-top: 0.5rem;
     color: var(--muted);
+    transition: grid-template-rows var(--slide), margin-top var(--slide), opacity 200ms ease, visibility 300ms;
+  }
+
+  .detail p {
+    overflow: hidden;
   }
 
   :global(.js) .experience:has([aria-expanded="false"]) .detail {
@@ -240,7 +245,7 @@ import { site } from "../data/site";
 
   @media (max-width: 640px) {
     .page {
-      --row-gap: clamp(0.75rem, 5svh - 1.25rem, 1.5rem);
+      --row-gap: clamp(0.5rem, 6svh - 2rem, 1.5rem);
       padding: var(--row-gap) min(5vw, 1.5rem);
     }
 
@@ -266,49 +271,38 @@ import { site } from "../data/site";
     }
 
     button, nav a {
-      min-height: calc(1.25rem + var(--row-gap));
+      min-height: clamp(2rem, 5svh, 2.75rem);
     }
 
-    .about {
+    .about, .experience {
       margin-top: var(--row-gap);
     }
 
-    section {
-      margin-top: calc(2 * var(--row-gap));
+    .work {
+      margin-top: calc(var(--row-gap) + 0.5rem);
     }
 
     .heading {
       margin-bottom: calc(var(--row-gap) / 2);
     }
 
+    .work h2 {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  @media (max-width: 480px), (max-width: 640px) and (hover: none) {
     #roles {
-      gap: var(--row-gap);
-    }
-
-    #roles li {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-
-    .company {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      gap: max(0.875rem, var(--row-gap));
+      line-height: 1.5;
     }
 
     .pitch {
-      margin-top: 0.375rem;
+      display: none;
     }
 
-    :global(.js) .experience:has([aria-expanded="false"]) .pitch {
-      grid-template-rows: 0fr;
-      margin-top: 0;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .work h2 {
-      margin-bottom: 0.25rem;
+    .short {
+      display: block;
     }
   }
 </style>
