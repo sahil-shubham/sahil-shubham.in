@@ -17,6 +17,6 @@ export const experience = [
     href: "https://finsynth.ai",
     description: "Qualitative equity research embedded directly in financial models.",
     short: "Qualitative equity research in Excel models.",
-    detail: "Second engineer. Helped build a copilot inside Excel for qualitative analysis of financial models, and set up the production infrastructure it runs on. Led customer onboarding.",
+    detail: "Second engineer. Helped build a copilot inside Excel for qualitative analysis of financial models, and set up the production infrastructure it runs on.",
   },
 ];
