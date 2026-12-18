@@ -28,14 +28,6 @@ export const projects: Project[] = [
     preview: bhattiPreview,
   },
   {
-    // Spelled exactly as the trade name: Meta's display-name review matches it against this page.
-    name: "Right Hand Crew",
-    description: "A WhatsApp back office for transporters",
-    href: "https://righthandcrew.ai",
-    logo: rightHandCrewLogo,
-    preview: rightHandCrewPreview,
-  },
-  {
     name: "spoiler",
     description: "Session replays as searchable text",
     href: "https://spoiler.sh",
@@ -48,6 +40,14 @@ export const projects: Project[] = [
     href: "https://pile.quest",
     logo: pileLogo,
     preview: pilePreview,
+  },
+  {
+    // Spelled exactly as the trade name: Meta's display-name review matches it against this page.
+    name: "Right Hand Crew",
+    description: "A WhatsApp back office for transporters",
+    href: "https://righthandcrew.ai",
+    logo: rightHandCrewLogo,
+    preview: rightHandCrewPreview,
   },
   {
     name: "unrot",
