@@ -44,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     name: "pile",
-    description: "Daily writing in plain Markdown files",
+    description: "A fast, no-nonsense Markdown editor",
     href: "https://pile.quest",
     logo: pileLogo,
     preview: pilePreview,
